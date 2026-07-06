@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Employee Performance Mapping — Madhupreetha Venkatesh</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<div class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="/index.html">Madhupreetha Venkatesh <span>&middot; Supply Chain &amp; Ops Analytics</span></a>
+    <nav>
+      <a href="/index.html#projects">Projects</a>
+      <a href="/index.html#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+
+<div class="p-hero">
+  <div class="wrap">
+    <a class="back" href="/index.html">&larr; All projects</a>
+    <div class="kicker">SQL &middot; Purdue Business Analytics</div>
+    <h1>SQL Employee Performance Mapping</h1>
+    <p class="lede">Schema design plus a 17-task query set for ScienceQtech's HR team &mdash; from basic filtering through window functions, views, stored procedures, and index tuning.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="num">17</div><div class="lbl">query tasks</div></div>
+      <div class="stat"><div class="num blue">3</div><div class="lbl">linked tables</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="glance">
+  <div class="wrap cols">
+    <div class="col">
+      <h4>Problem</h4>
+      <p>HR needed employee performance, salary, and project-assignment reporting ahead of an annual appraisal cycle, from three related raw tables.</p>
+    </div>
+    <div class="col">
+      <h4>Approach</h4>
+      <p>Designed the schema and ER diagram, then wrote progressively advanced queries: filtering, aggregation, joins, subqueries, views, and stored procedures.</p>
+    </div>
+    <div class="col">
+      <h4>Result</h4>
+      <p>A reusable query library covering ranking, salary-band bonuses, job-standard compliance checks, and indexed lookups.</p>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  <div class="wrap">
+
+    <h2>Schema</h2>
+    <p>Three related tables: <strong>emp_record_table</strong> (employee demographics, role, department, salary, rating, manager, project), <strong>proj_table</strong> (project name, domain, timeline, status), and <strong>data_science_team</strong> (the DS-team subset of employees) &mdash; connected by employee and project IDs, with a full ER diagram built before writing queries.</p>
+
+    <h2>Representative queries</h2>
+    <pre><span class="c">-- Rank employees by experience</span>
+SELECT emp_id, first_name, exp,
+       RANK() OVER (ORDER BY exp DESC) AS exp_rank
+FROM emp_record_table;
+
+<span class="c">-- View: employees earning above 6,000 by country</span>
+CREATE VIEW high_earners AS
+SELECT emp_id, first_name, country, salary
+FROM emp_record_table
+WHERE salary > 6000;
+
+<span class="c">-- Stored procedure: employees with 3+ years experience</span>
+DELIMITER //
+CREATE PROCEDURE experienced_employees()
+BEGIN
+  SELECT * FROM emp_record_table WHERE exp > 3;
+END //
+DELIMITER ;</pre>
+
+    <h2>Full task coverage</h2>
+    <ul>
+      <li>Filtering and sorting by department, rating band, and role</li>
+      <li>Aggregate salary distribution by continent and country</li>
+      <li>Nested subqueries for 10+ years experience employees</li>
+      <li>Window functions to rank employees by experience</li>
+      <li>Views for reusable high-earner and department reports</li>
+      <li>Stored procedures and stored functions for job-standard compliance checks</li>
+      <li>Index creation and execution-plan review for lookup performance</li>
+    </ul>
+
+    <h2>Toolkit</h2>
+    <div class="taglist"><span>MySQL</span><span>Window Functions</span><span>Views &amp; Stored Procedures</span><span>ER Modeling</span><span>Query Optimization</span></div>
+
+  </div>
+</div>
+
+
+<div class="footer">
+  <div class="wrap">
+    &copy; 2026 Madhupreetha Venkatesh &middot; Built with data, not templates &middot; <a href="mailto:preethamuggle@gmail.com">preethamuggle@gmail.com</a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDA Drug Recall & Shortage Risk Intelligence — Madhupreetha Venkatesh</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<div class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="/index.html">Madhupreetha Venkatesh <span>&middot; Supply Chain &amp; Ops Analytics</span></a>
+    <nav>
+      <a href="/index.html#projects">Projects</a>
+      <a href="/index.html#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+
+<div class="p-hero">
+  <div class="wrap">
+    <a class="back" href="/index.html">&larr; All projects</a>
+    <div class="kicker">Predictive Supply Chain Risk &middot; Python &middot; openFDA API</div>
+    <h1>FDA Drug Recall &amp; Shortage Risk Intelligence</h1>
+    <p class="lede">A transparent risk-scoring model across 413 pharmaceutical suppliers finds that permanent manufacturing discontinuation &mdash; not demand spikes &mdash; is the real driver of US drug shortages.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="num">413</div><div class="lbl">suppliers scored</div></div>
+      <div class="stat"><div class="num">12</div><div class="lbl">critical-risk suppliers</div></div>
+      <div class="stat"><div class="num blue">69%</div><div class="lbl">shortages still active</div></div>
+      <div class="stat"><div class="num blue">1,180</div><div class="lbl">median shortage days</div></div>
+    </div>
+    <div class="hero-img"><img src="/assets/img/fda-chart.jpg" alt="Recalls and shortages vs. global events, 2012-2026"></div>
+  </div>
+</div>
+
+<div class="glance">
+  <div class="wrap cols">
+    <div class="col">
+      <h4>Problem</h4>
+      <p>FDA recall/shortage registries hide root causes behind "Other/Unknown" labels, so procurement teams react to shortages instead of anticipating them.</p>
+    </div>
+    <div class="col">
+      <h4>Approach</h4>
+      <p>Pulled 1,999 records via the openFDA API, text-mined free-text fields to recover hidden causes, and built a transparent, weighted risk score per supplier.</p>
+    </div>
+    <div class="col">
+      <h4>Result</h4>
+      <p>Flagged 12 critical-risk suppliers and traced a 6&ndash;18 month lag between geopolitical shocks and US shortage registrations &mdash; an actionable buffer window.</p>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  <div class="wrap">
+
+    <h2>What the data showed</h2>
+    <p>Two openFDA endpoints &mdash; drug recalls and drug shortages &mdash; were combined into a 14-year analytical window (2012&ndash;2026) across 413 unique suppliers. The headline finding: 82% of shortage entries in the raw registry mask their cause under "Other" or "Unknown." Text-mining the related-info and resolution fields recovered a real signal for another 37% of those records, and the recovered signal pointed somewhere specific &mdash; permanent discontinuation of manufacture (31% of records) is the leading driver, not demand spikes.</p>
+
+    <div class="callout">
+      <p><strong>Anesthesia is the fragility hotspot.</strong> 201 recall/shortage records concentrate in anesthesia &mdash; sterile injectables with zero clinical substitutes, where two suppliers (Fresenius Kabi and Hospira) control 64% of the market. A single quality failure at either firm is a national-level risk, with a median disruption of 2,993 days (8.2 years).</p>
+    </div>
+
+    <h2>Risk scoring architecture</h2>
+    <p>Rather than a black-box model, suppliers are scored on a transparent point system built from enforcement history, operational delay patterns, and current compliance trajectory. That score sorts all 413 suppliers into four tiers:</p>
+    <ul>
+      <li><strong>Critical Risk</strong> (score &gt; 75) &mdash; 12 suppliers requiring immediate executive attention</li>
+      <li><strong>High Risk</strong> (46&ndash;75) &mdash; 32 suppliers</li>
+      <li><strong>Moderate Risk</strong> (21&ndash;45) &mdash; 142 suppliers</li>
+      <li><strong>Low Risk</strong> (&le;20) &mdash; 227 suppliers</li>
+    </ul>
+
+    <h2>The geopolitical fingerprint</h2>
+    <p>Every major external shock of the last decade &mdash; manufacturing lockdowns, regional natural disasters, geopolitical conflict &mdash; leaves a traceable 6-to-18-month lagging footprint on US drug availability before it shows up as a registered shortage. That lag is the procurement team's actionable buffer window, and it's visible directly in the timeline above: the COVID-19 pandemic, the Ukraine war's API disruption, and Hurricane Helene's impact on a Baxter IV-fluid plant all precede a visible bump in new shortages.</p>
+
+    <div class="two-col">
+      <div>
+        <h2 style="margin-top:0;">Recommended actions</h2>
+        <ul>
+          <li><strong>0&ndash;30 days:</strong> escalate the 12 critical-tier suppliers to leadership; audit single-source exposure on Sodium Chloride IV solutions, Bupivacaine, and Propofol.</li>
+          <li><strong>30&ndash;90 days:</strong> automate tracking of FDA 483 inspection reports for all critical and high-risk suppliers &mdash; deterioration shows up there 6&ndash;12 months before a formal shortage notice.</li>
+          <li><strong>90&ndash;180 days:</strong> build a geographic API-sourcing map; 40&ndash;60% of active pharmaceutical ingredients for US generics are single-sourced from India and China.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 style="margin-top:0;">Technical toolkit</h2>
+        <ul>
+          <li>Python (pandas, numpy) for cleaning, deduplication, and the risk-scoring engine</li>
+          <li>openFDA REST API querying (urllib, json) over nested JSON payloads</li>
+          <li>Text-mining / keyword matching to recover masked root causes</li>
+          <li>Chart.js, D3.js, and TopoJSON world maps for the interactive frontend</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="limits">
+      <p><strong>Known limits:</strong> the 1,999 records are an API-limited snapshot, not the full FDA history. Scoring weights are domain-logic heuristics, not a formal regression, and should be cross-validated before being used to commit capital. Shortage durations use last-update timestamps as a proxy for resolution, which overstates length for still-active disruptions.</p>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn primary" href="/assets/fda_drug_analysis.pdf" target="_blank">Read the full report (PDF)</a>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="footer">
+  <div class="wrap">
+    &copy; 2026 Madhupreetha Venkatesh &middot; Built with data, not templates &middot; <a href="mailto:preethamuggle@gmail.com">preethamuggle@gmail.com</a>
+  </div>
+</div>
+
+</body>
+</html>

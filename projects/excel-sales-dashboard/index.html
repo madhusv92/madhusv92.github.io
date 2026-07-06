@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel Sales Dashboard — Madhupreetha Venkatesh</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<div class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="/index.html">Madhupreetha Venkatesh <span>&middot; Supply Chain &amp; Ops Analytics</span></a>
+    <nav>
+      <a href="/index.html#projects">Projects</a>
+      <a href="/index.html#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+
+<div class="p-hero">
+  <div class="wrap">
+    <a class="back" href="/index.html">&larr; All projects</a>
+    <div class="kicker">Excel &middot; Purdue Business Analytics</div>
+    <h1>Excel Sales Dashboard</h1>
+    <p class="lede">An interactive sales dashboard with a user-driven combo box &mdash; select a product category and month-wise and region-wise sales/profit update live.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="num">2</div><div class="lbl">linked data tables</div></div>
+      <div class="stat"><div class="num blue">1</div><div class="lbl">dynamic control (combo box)</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="glance">
+  <div class="wrap cols">
+    <div class="col">
+      <h4>Problem</h4>
+      <p>Sales and profit needed to be reviewed by product category and region without building a separate static report for each one.</p>
+    </div>
+    <div class="col">
+      <h4>Approach</h4>
+      <p>Built SUMIFS-driven month-wise and region-wise tables, then linked them to a form-control combo box via an OFFSET-based dynamic range.</p>
+    </div>
+    <div class="col">
+      <h4>Result</h4>
+      <p>A single dashboard where changing one dropdown updates two tables and their column charts instantly &mdash; no macros required.</p>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  <div class="wrap">
+
+    <h2>How it was built</h2>
+    <ul>
+      <li>De-duplicated the product category list from the raw sales data to build a clean input list</li>
+      <li>Used <strong>SUMIFS</strong> with multiple criteria to generate month-wise sales and profit, and separately region-wise sales, per selected category</li>
+      <li>Inserted a Developer-tab combo box and linked it to the category list via an <strong>OFFSET</strong> formula, creating a dynamic, user-controlled range</li>
+      <li>Fed the combo box selection back into the SUMIFS criteria so both tables recalculate on selection</li>
+      <li>Built column charts off both tables, with a <strong>CONCAT</strong>-driven dynamic chart title reflecting the current selection</li>
+    </ul>
+
+    <div class="callout">
+      <p><strong>Why it's a good skill demo:</strong> the whole interaction runs on native Excel formulas and form controls &mdash; no VBA &mdash; which matters when a dashboard has to survive being handed to someone else's machine with macros disabled.</p>
+    </div>
+
+    <h2>Toolkit</h2>
+    <div class="taglist"><span>Excel</span><span>SUMIFS</span><span>OFFSET</span><span>Form Controls</span><span>Dynamic Charts</span></div>
+
+  </div>
+</div>
+
+
+<div class="footer">
+  <div class="wrap">
+    &copy; 2026 Madhupreetha Venkatesh &middot; Built with data, not templates &middot; <a href="mailto:preethamuggle@gmail.com">preethamuggle@gmail.com</a>
+  </div>
+</div>
+
+</body>
+</html>

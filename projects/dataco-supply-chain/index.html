@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataCo Global Supply Chain Strategy — Madhupreetha Venkatesh</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<div class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="/index.html">Madhupreetha Venkatesh <span>&middot; Supply Chain &amp; Ops Analytics</span></a>
+    <nav>
+      <a href="/index.html#projects">Projects</a>
+      <a href="/index.html#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+
+<div class="p-hero">
+  <div class="wrap">
+    <a class="back" href="/index.html">&larr; All projects</a>
+    <div class="kicker">Supply Chain Analytics &middot; Power BI &middot; Python</div>
+    <h1>DataCo Global Supply Chain &mdash; Operations &amp; Fulfillment Strategy</h1>
+    <p class="lede">Cleaned and modeled 180,519 order-line records end to end, then built a KPI dashboard that traces a 54% late-delivery rate back to one overloaded fulfillment hub.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="num">$36.78M</div><div class="lbl">total revenue</div></div>
+      <div class="stat"><div class="num blue">54%</div><div class="lbl">late delivery rate</div></div>
+      <div class="stat"><div class="num blue">37%</div><div class="lbl">orders via Caguas</div></div>
+      <div class="stat"><div class="num">10.78%</div><div class="lbl">profit margin</div></div>
+    </div>
+    <div class="hero-img"><img src="/assets/img/dataco-cover.png" alt="DataCo supply chain KPI cover"></div>
+  </div>
+</div>
+
+<div class="glance">
+  <div class="wrap cols">
+    <div class="col">
+      <h4>Problem</h4>
+      <p>$36.78M in revenue at a healthy 10.78% margin was being undercut by a 54% late-delivery rate and payment-related order failures.</p>
+    </div>
+    <div class="col">
+      <h4>Approach</h4>
+      <p>Cleaned 53 raw source columns down to 47 audited fields, then ran EDA across customer segments, geography, logistics, and payment outcomes.</p>
+    </div>
+    <div class="col">
+      <h4>Result</h4>
+      <p>Isolated Caguas as a 37%-of-orders concentration risk and transfer payments as the leading source of cancellations and suspected fraud.</p>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  <div class="wrap">
+
+    <h2>Data pipeline</h2>
+    <p>The source dataset carried 53 columns across 180,519 order-line records, including duplicated fields, anonymized PII, and inconsistent zip-code formatting affecting roughly 42% of rows. A two-round cleaning process dropped exact duplicates (e.g. Benefit per Order duplicating Order Profit Per Order) and empty/anonymized columns, leaving 43 usable data fields plus 4 audit flags &mdash; all documented in a full data dictionary.</p>
+
+    <h2>What the KPI dashboard found</h2>
+    <ul>
+      <li><strong>Geographic concentration:</strong> 37% of all orders originate from Caguas, suggesting it functions as a de-facto fulfillment hub &mdash; and a single point of failure.</li>
+      <li><strong>Logistics performance:</strong> 23% of shipments arrive ahead of schedule (all via Standard Class), but 54% arrive late &mdash; pointing to bottlenecks in transportation planning or carrier performance rather than one-off exceptions.</li>
+      <li><strong>Customer segments:</strong> the Consumer segment drives the highest sales and profit across every market, ahead of Corporate and Home Office.</li>
+      <li><strong>Markets:</strong> the United States, France, and Mexico are the top three markets by sales, with US sales nearly double France's.</li>
+      <li><strong>Payments:</strong> only 33% of orders reach Complete status. Completed orders skew toward Debit payments, while Transfer payments show a disproportionate share of Pending, Cancelled, and Suspected Fraud outcomes &mdash; fraud controls, not customer behavior, are driving cancellations.</li>
+    </ul>
+
+    <h2>Recommendations delivered</h2>
+    <ul>
+      <li>Evaluate Caguas formally as a regional distribution hub and rebuild inventory/transportation planning around its order volume.</li>
+      <li>Investigate the 54% late-delivery rate by shipping mode, carrier, and destination, prioritizing First and Second Class service reliability.</li>
+      <li>Tighten transfer-payment fraud controls and add verification steps for high-risk transactions.</li>
+      <li>Continue investing in the Consumer segment while building targeted plays for Corporate and Home Office.</li>
+      <li>Stand up an executive KPI dashboard tracking Revenue, Profit Margin, Late Delivery Rate, Cancellation Rate, and Revenue per Order.</li>
+    </ul>
+
+    <div class="callout blue">
+      <p><strong>Expected impact:</strong> fewer delivery delays and cancellations, tighter fraud exposure, and a data-backed case for treating Caguas as a strategic fulfillment asset rather than an operational accident.</p>
+    </div>
+
+    <h2>Toolkit</h2>
+    <div class="taglist">
+      <span>Python (pandas)</span><span>Data Cleaning &amp; Dictionary</span><span>Power BI</span><span>Executive Reporting</span>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="footer">
+  <div class="wrap">
+    &copy; 2026 Madhupreetha Venkatesh &middot; Built with data, not templates &middot; <a href="mailto:preethamuggle@gmail.com">preethamuggle@gmail.com</a>
+  </div>
+</div>
+
+</body>
+</html>
